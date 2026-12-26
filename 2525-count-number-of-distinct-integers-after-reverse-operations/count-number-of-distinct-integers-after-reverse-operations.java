@@ -1,0 +1,19 @@
+class Solution {
+    public int countDistinctIntegers(int[] nums) {
+        Set<Integer> set = new HashSet<>();
+
+        for (int x : nums) {
+            set.add(x);
+
+            int rev = 0;
+            while (x > 0) {
+                rev = rev * 10 + x % 10;
+                x /= 10;
+            }
+
+            set.add(rev);
+        }
+
+        return set.size();
+    }
+}
